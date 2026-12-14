@@ -1,8 +1,14 @@
 # Brand asset manifest
 
-| Asset | Source | Approval | Derived files |
-| --- | --- | --- | --- |
-| `tritolem-mark.png` (hexagon icon, no wordmark) | Cropped from the Tritolem logo supplied directly by the Product Owner on 2026-10-16. | Approved by the Product Owner as the project logo; full usage rights confirmed by the Product Owner. | `public/favicon.ico`, `public/favicon-32.png`, `public/apple-touch-icon.png`, Starlight nav logo, landing page hero/header. |
-| `tritolem-logo-full.png` (icon + wordmark) | Cropped from the same source file, trimmed to its visible bounds. | Same as above. | Not currently used on a page; kept as the canonical full lockup for future use. |
+The website uses `tritolem-mark.svg`, a flat geometric T in a hexagon drawn for
+the website refresh. The header, network diagram and Starlight use this SVG
+directly. The browser icons in `public/` are raster exports of the same mark.
 
-No other brand imagery is in use. There is no separate light-mode logo; the site is brand-locked to the dark-purple palette (see `src/styles/starlight-theme.css` and `src/styles/brand.css`).
+## Original artwork
+
+The Product Owner supplied the original artwork on 2026-10-16, approved it
+as the project logo and confirmed full usage rights. The following crops
+are retained for reference. The original approval applies to these PNGs.
+
+- `tritolem-mark.png` contains the icon without the wordmark.
+- `tritolem-logo-full.png` contains the icon and wordmark trimmed to their visible bounds.
