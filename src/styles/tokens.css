@@ -2,13 +2,14 @@
 
 :root {
 	--font-sans: 'Geist Variable', system-ui, sans-serif;
-	--c-bg: #0e0a15;
-	--c-panel: #181320;
-	--c-border: #332b40;
-	--c-text: #f6f3fc;
-	--c-body: #c6c0d0;
-	--c-muted: #a49bb4;
-	--c-accent: #bb9aff;
-	--c-focus: #debefd;
+	--c-bg: #141211;
+	--c-panel: #241e1a;
+	--c-border: #332f2e;
+	--c-text: #fff8f0;
+	--c-body: #cbc5bf;
+	--c-muted: #afa49b;
+	--c-accent: #ff9968;
+	--c-on-accent: #28160d;
+	--c-focus: #ffbf9e;
 	color-scheme: dark;
 }

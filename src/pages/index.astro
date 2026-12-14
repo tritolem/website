@@ -101,7 +101,7 @@ const concepts = [
 		margin-left: 0.25rem;
 		background: var(--c-accent);
 		border-radius: 50%;
-		box-shadow: 0 0 0 4px #b68aff20;
+		box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-accent) 14%, transparent);
 	}
 
 	h1 {
@@ -113,7 +113,6 @@ const concepts = [
 
 	h1 span {
 		display: block;
-		color: var(--c-accent);
 	}
 
 	.lede {
@@ -145,7 +144,7 @@ const concepts = [
 	.actions a {
 		padding: 0.72rem 1.2rem;
 		background: var(--c-panel);
-		border: 1px solid #473b57;
+		border: 1px solid var(--c-border);
 		border-radius: 0.55rem;
 		color: var(--c-text);
 		font-weight: 560;
@@ -157,19 +156,20 @@ const concepts = [
 	}
 
 	.actions .primary {
-		background: #773ce4;
-		border-color: #9665f3;
-		color: white;
+		background: var(--c-accent);
+		border-color: var(--c-accent);
+		color: var(--c-on-accent);
 	}
 
 	.actions .primary:hover {
-		background: #6930ce;
+		background: var(--c-focus);
+		border-color: var(--c-focus);
 	}
 
 	.details {
 		border-top: 1px solid var(--c-border);
 		padding-block: clamp(2.5rem, 4vw, 4rem);
-		background: #120e1b;
+		background: color-mix(in srgb, var(--c-bg) 55%, var(--c-panel));
 	}
 
 	.heading {

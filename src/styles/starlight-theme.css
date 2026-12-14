@@ -5,15 +5,15 @@
 :root[data-theme='light'] {
 	--sl-font: var(--font-sans);
 	--sl-color-white: var(--c-text);
-	--sl-color-gray-1: #efedf3;
+	--sl-color-gray-1: #f3ece6;
 	--sl-color-gray-2: var(--c-body);
 	--sl-color-gray-3: var(--c-muted);
-	--sl-color-gray-4: #635c70;
+	--sl-color-gray-4: #796d65;
 	--sl-color-gray-5: var(--c-border);
 	--sl-color-gray-6: var(--c-panel);
-	--sl-color-gray-7: #141019;
+	--sl-color-gray-7: #1b1715;
 	--sl-color-black: var(--c-bg);
-	--sl-color-accent-low: #34174f;
+	--sl-color-accent-low: var(--c-on-accent);
 	--sl-color-accent: var(--c-accent);
 	--sl-color-accent-high: var(--c-focus);
 	--sl-color-text-accent: var(--c-accent);
@@ -24,7 +24,7 @@
 	--sl-color-bg-accent: var(--c-accent);
 	--sl-color-hairline-light: var(--c-border);
 	--sl-color-hairline-shade: var(--c-border);
-	--sl-color-blue-low: #251b38;
+	--sl-color-blue-low: #30221b;
 	--sl-color-blue: var(--c-accent);
 	--sl-color-blue-high: var(--c-focus);
 }

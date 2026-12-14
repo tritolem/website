@@ -7,7 +7,7 @@ documentation at `/docs/`. There is no server or CMS.
 
 ## Status
 
-Early. The landing page uses the Tritolem dark-purple brand (flat SVG logo,
+Early. The landing page uses the Tritolem copper palette (flat SVG logo,
 color tokens, responsive layout). Its copy and the documentation section both
 state the current development status explicitly; no feature is released yet.
 
@@ -71,8 +71,8 @@ images, internal links, draft/public review, and keeping docs in sync with
 
 ## Design system
 
-The dark-purple brand is defined once and shared by both the custom landing
-page and Starlight:
+The custom landing page and Starlight share a warm dark background, off-white
+headings and copper accents.
 
 - `src/styles/tokens.css` defines the palette and local Geist font for both pages.
 - `src/styles/brand.css` contains the landing page base styles.
