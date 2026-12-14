@@ -12,8 +12,8 @@ export default defineConfig({
       title: 'Tritolem Docs',
       description: "Tritolem's technical documentation.",
       logo: {
-        src: './src/assets/brand/tritolem-mark.png',
-        alt: 'Tritolem',
+        src: './src/assets/brand/tritolem-mark.svg',
+        alt: '',
       },
       favicon: '/favicon.ico',
       social: [

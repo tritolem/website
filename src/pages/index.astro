@@ -1,169 +1,293 @@
 ---
-import { Image } from 'astro:assets';
+import { Icon } from '@astrojs/starlight/components';
+import ClusterDiagram from '../components/ClusterDiagram.astro';
 import MarketingLayout from '../layouts/MarketingLayout.astro';
-import mark from '../assets/brand/tritolem-mark.png';
 import { docsUrl } from '../lib/paths';
 
 const concepts = [
 	{
-		title: 'Customers & projects',
-		body: 'Providers manage customers and projects, and control which teams may order services within which projects.',
+		title: 'Service offerings',
+		body: 'Providers choose which releases, sizes and options to offer. Customers order isolated instances within their projects.',
+		path: 'service-lifecycle',
+		icon: 'M12 2 22 7 12 12 2 7ZM2 12 12 17 22 12M2 17 12 22 22 17',
 	},
 	{
-		title: 'Service extensions & offerings',
-		body: 'A service extension defines what a service can technically do. Providers turn that into concrete, customer-facing offerings: approved releases, sizes, and options.',
+		title: 'Control plane',
+		body: 'The control plane applies provider policies, selects a cluster and tracks each instance’s desired state.',
+		path: 'control-plane',
+		icon: 'M9 2H15V8H9ZM2 16H8V22H2ZM16 16H22V22H16ZM12 8V12M5 16V12H19V16',
 	},
 	{
-		title: 'Service instances',
-		body: 'Each ordered instance is isolated in its own namespace, with its own placement, endpoint, status, and lifecycle.',
-	},
-	{
-		title: 'Clusters & agents',
-		body: 'A pull-based agent runs on every connected workload cluster, reconciling the desired state locally and keeping already-running services available even if the control plane is unreachable.',
+		title: 'Cluster agents',
+		body: 'An agent on each cluster pulls changes and applies them locally. Existing services keep running if the control plane goes offline.',
+		path: 'clusters-and-agents',
+		icon: 'M2 3H22V10H2ZM2 14H22V21H2ZM6 6.5H7M6 17.5H7',
 	},
 ];
 ---
 
 <MarketingLayout
-	title="Tritolem"
+	title="Tritolem | Managed services on Kubernetes"
 	description="Tritolem is a Kubernetes-native platform for providers to run standardized managed services across many clusters."
 >
 	<section class="hero wrap">
-		<Image src={mark} alt="" width={120} height={120} class="hero-mark" />
-		<span class="badge">Early, greenfield development</span>
-		<h1>Tritolem</h1>
-		<p class="lede">
-			A Kubernetes-native, modular platform for providers to run standardized managed
-			services across many existing Kubernetes clusters. Customers order and manage services
-			through one API and CLI, without handling Helm, clusters, or operations themselves.
-		</p>
-		<div class="cta-row">
-			<a class="button button-primary" href={docsUrl}>Read the documentation</a>
-			<a
-				class="button button-secondary"
-				href="https://github.com/tritolem"
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				View on GitHub
-			</a>
+		<div>
+			<p class="status">Early development</p>
+			<h1>Managed services <span>on Kubernetes.</span></h1>
+			<p class="lede">
+				Tritolem lets providers define a service once and offer it across their existing
+				clusters. Customers manage instances through a single API and CLI.
+			</p>
+			<div class="actions">
+				<a class="primary" href={docsUrl}>
+					Read the docs <Icon name="right-arrow" size="1.25rem" />
+				</a>
+				<a href="https://github.com/tritolem" target="_blank" rel="noopener noreferrer">
+					<Icon name="github" size="1.15rem" /> View on GitHub
+				</a>
+			</div>
 		</div>
+		<ClusterDiagram />
 	</section>
 
-	<section class="wrap section">
-		<h2>How it works</h2>
-		<p>
-			A provider defines a service offering once and rolls it out as many governed instances
-			for different customers and projects. A central control plane coordinates policy,
-			placement, and lifecycle; it keeps its state as Kubernetes custom resources and exposes a
-			REST API and CLI. A pull-based agent on each workload cluster carries out the local
-			desired state on its own schedule, so already-running services keep working even when
-			the agent cannot reach the control plane.
-		</p>
-	</section>
-
-	<section class="wrap section">
-		<div class="section-heading">
-			<h2>Core concepts</h2>
-			<span class="badge">Design — not yet implemented</span>
+	<section class="details" id="how-it-works">
+		<div class="wrap">
+			<div class="heading">
+				<h2>How it works</h2>
+				<a href={`${docsUrl}concepts/`}>All concepts <Icon name="right-arrow" size="1.1rem" /></a>
+			</div>
+			<div class="concepts">
+				{concepts.map(({ title, path, body, icon }) => (
+					<a class="concept" href={`${docsUrl}concepts/${path}/`}>
+						<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d={icon} />
+						</svg>
+						<h3>{title} <Icon name="right-arrow" size="1.25rem" /></h3>
+						<p>{body}</p>
+					</a>
+				))}
+			</div>
+			<p class="note">
+				<strong>Design</strong>
+				Tritolem is in early development. These features are planned and have not been released.
+			</p>
 		</div>
-		<div class="concept-grid">
-			{
-				concepts.map((concept) => (
-					<div class="card">
-						<h3>{concept.title}</h3>
-						<p>{concept.body}</p>
-					</div>
-				))
-			}
-		</div>
-	</section>
-
-	<section class="wrap section status-section">
-		<h2>Status</h2>
-		<p>
-			Tritolem is in early, greenfield development. Nothing described on this site is released
-			or generally available yet; the architecture and product scope are still being defined
-			and refined. The <a href={docsUrl}>documentation</a> tracks what is planned versus
-			implemented as the project progresses.
-		</p>
 	</section>
 </MarketingLayout>
 
 <style>
 	.hero {
-		text-align: center;
-		padding-block: 3.5rem 2.5rem;
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		grid-template-columns: 1.15fr 1fr;
 		align-items: center;
 		gap: 1rem;
+		padding-block: clamp(3rem, 5vw, 5rem);
 	}
 
-	.hero-mark {
-		width: 96px;
-		height: 96px;
-		filter: drop-shadow(0 0 28px rgba(168, 85, 247, 0.45));
+	.status {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		color: var(--c-accent);
+		font: 500 0.78rem/1.5 ui-monospace, monospace;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
 	}
 
-	.hero h1 {
-		font-size: clamp(2.25rem, 6vw, 3.5rem);
-		margin: 0;
+	.status::before {
+		content: '';
+		width: 0.45rem;
+		height: 0.45rem;
+		margin-left: 0.25rem;
+		background: var(--c-accent);
+		border-radius: 50%;
+		box-shadow: 0 0 0 4px #b68aff20;
+	}
+
+	h1 {
+		font-size: clamp(2.5rem, 5.15vw, 4.35rem);
+		line-height: 1.06;
+		letter-spacing: -0.045em;
+		margin-block: 1.4rem;
+	}
+
+	h1 span {
+		display: block;
+		color: var(--c-accent);
 	}
 
 	.lede {
-		max-width: 46rem;
-		font-size: 1.125rem;
-		color: var(--c-text-body);
+		max-width: 32rem;
+		font-size: clamp(1.05rem, 1.45vw, 1.2rem);
+		letter-spacing: -0.01em;
 	}
 
-	.cta-row {
+	.actions,
+	.actions a,
+	.heading,
+	.heading a,
+	h3 {
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.9rem;
-		margin-top: 0.5rem;
-	}
-
-	.section {
-		padding-block: 2rem;
-	}
-
-	.section-heading {
-		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.75rem;
-		margin-bottom: 1.25rem;
+		gap: 0.65rem;
 	}
 
-	.section-heading h2 {
-		margin: 0;
+	.actions {
+		flex-wrap: wrap;
+		margin-top: 2rem;
+		gap: 0.875rem;
 	}
 
-	.concept-grid {
+	a {
+		text-decoration: none;
+	}
+
+	.actions a {
+		padding: 0.72rem 1.2rem;
+		background: var(--c-panel);
+		border: 1px solid #473b57;
+		border-radius: 0.55rem;
+		color: var(--c-text);
+		font-weight: 560;
+		font-size: 0.96rem;
+	}
+
+	.actions a:hover {
+		border-color: var(--c-accent);
+	}
+
+	.actions .primary {
+		background: #773ce4;
+		border-color: #9665f3;
+		color: white;
+	}
+
+	.actions .primary:hover {
+		background: #6930ce;
+	}
+
+	.details {
+		border-top: 1px solid var(--c-border);
+		padding-block: clamp(2.5rem, 4vw, 4rem);
+		background: #120e1b;
+	}
+
+	.heading {
+		justify-content: space-between;
+		flex-wrap: wrap;
+		margin-bottom: 2.25rem;
+	}
+
+	h2 {
+		font-size: clamp(1.65rem, 2.7vw, 2.125rem);
+	}
+
+	.heading a {
+		font-size: 0.94rem;
+		font-weight: 530;
+		gap: 0.35rem;
+	}
+
+	.concepts {
 		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1rem;
+		grid-template-columns: repeat(3, 1fr);
 	}
 
-	.concept-grid h3 {
-		margin-top: 0;
-		font-size: 1.1rem;
+	.concept {
+		display: block;
+		padding-inline: clamp(1.5rem, 3vw, 3rem);
 	}
 
-	.concept-grid p {
-		margin-bottom: 0;
-		color: var(--c-text-body);
+	.concept > svg {
+		display: block;
 	}
 
-	.status-section {
-		border-top: 1px solid var(--c-card-border);
+	.concept:first-child {
+		padding-left: 0;
 	}
 
-	@media (min-width: 48em) {
-		.concept-grid {
-			grid-template-columns: repeat(2, 1fr);
+	.concept:last-child {
+		padding-right: 0;
+	}
+
+	.concept + .concept {
+		border-left: 1px solid var(--c-border);
+	}
+
+	h3 {
+		margin-block: 1rem 0.65rem;
+		font-size: 1.25rem;
+		letter-spacing: -0.025em;
+	}
+
+	h3 :global(svg) {
+		color: var(--c-muted);
+	}
+
+	.concept:hover h3 {
+		color: var(--c-accent);
+	}
+
+	.concept p {
+		color: var(--c-body);
+	}
+
+	.note {
+		margin-top: 2.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--c-border);
+		color: var(--c-muted);
+		font-size: 0.94rem;
+	}
+
+	.note strong {
+		color: var(--c-accent);
+		margin-right: 0.5rem;
+	}
+
+	@media (max-width: 54em) {
+		.hero {
+			grid-template-columns: 1fr;
+			justify-items: center;
+			gap: 2rem;
+			padding-bottom: 2rem;
+		}
+
+		h1 {
+			font-size: clamp(1.95rem, 10.1vw, 3.8rem);
+		}
+
+		.hero > :global(svg) {
+			max-width: 25rem;
+		}
+
+		.concepts {
+			grid-template-columns: 1fr;
+			gap: 1.75rem;
+		}
+
+		.concept {
+			padding-inline: 0;
+		}
+
+		.concept + .concept {
+			border-left: 0;
+			border-top: 1px solid var(--c-border);
+			padding-top: 1.75rem;
+		}
+	}
+
+	@media (max-width: 27em) {
+		.actions {
+			gap: 0.5rem;
+		}
+
+		.actions a {
+			flex: 1 1 9.5rem;
+			justify-content: center;
+			padding-inline: 0.5rem;
+			font-size: 0.875rem;
+			gap: 0.35rem;
 		}
 	}
 </style>

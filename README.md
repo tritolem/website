@@ -7,7 +7,7 @@ documentation at `/docs/`. There is no server or CMS.
 
 ## Status
 
-Early. The landing page uses the Tritolem dark-purple brand (approved logo,
+Early. The landing page uses the Tritolem dark-purple brand (flat SVG logo,
 color tokens, responsive layout). Its copy and the documentation section both
 state the current development status explicitly; no feature is released yet.
 
@@ -49,7 +49,7 @@ so a successful build also implies a clean check.
 │   ├── layouts/            MarketingLayout.astro (head boilerplate, header/footer, skip link)
 │   ├── lib/paths.ts        Shared base-path-aware URL helpers
 │   ├── pages/index.astro   Custom marketing landing page at /
-│   └── styles/             brand.css (landing page tokens), starlight-theme.css (docs theme)
+│   └── styles/             Shared tokens, landing page styles and Starlight theme
 └── public/                 Static assets (favicons, CNAME)
 ```
 
@@ -74,18 +74,12 @@ images, internal links, draft/public review, and keeping docs in sync with
 The dark-purple brand is defined once and shared by both the custom landing
 page and Starlight:
 
-- `src/styles/brand.css` — CSS custom properties (`--c-*`) and base styles for
-  the marketing page.
-- `src/styles/starlight-theme.css` — overrides Starlight's `--sl-color-*`
-  tokens with the same palette, loaded via `customCss` in `astro.config.mjs`.
-  The site is brand-locked: the light-mode override intentionally mirrors the
-  dark palette so the theme toggle does not break the identity.
-- `src/assets/brand/` — the approved logo (icon-only `tritolem-mark.png` and
-  the full `tritolem-logo-full.png` lockup) plus `MANIFEST.md` documenting
-  source and approval.
-
-All text/background color pairs were checked against WCAG AA contrast
-(4.5:1 for body text, 3:1 for large text/UI).
+- `src/styles/tokens.css` defines the palette and local Geist font for both pages.
+- `src/styles/brand.css` contains the landing page base styles.
+- `src/styles/starlight-theme.css` maps the shared colors to Starlight tokens
+  and keeps the dark palette for both theme settings.
+- `src/assets/brand/tritolem-mark.svg` is the website mark. The original PNG
+  assets and their provenance are listed in `src/assets/brand/MANIFEST.md`.
 
 ## Hosting
 
